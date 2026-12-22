@@ -73,7 +73,7 @@ Compares two dotenv sources, parse results, or values mappings. Values are redac
 
 ### `validate_schema(values, schema)`
 
-Strict typed validation for required and optional keys. Supported types are `string`, `integer`, `number`, `boolean`, `enum`, `url`, `json`, and `secret`. Unknown keys are rejected unless `allowUnknown` is true.
+Strict typed validation for required and optional keys. Supported types are `string`, `integer`, `number`, `boolean`, `enum`, `url`, `json`, `semver`, and `secret`. Unknown keys are rejected unless `allowUnknown` is true.
 
 ## Security behavior
 
@@ -119,15 +119,6 @@ python3 -m pydotenvcage --version
 
 `parse` and `diff` redact values unless `--show-values` is explicitly passed. Audit exits 1 when errors are present. Usage errors exit 2.
 
-## Examples
-
-See `examples/basic_load.py`, `examples/audit_and_redact.py`, and `examples/schema_and_diff.py`.
-
-## License
-
-MIT
-
-
 ### Bounded semantic-version schema values
 
 Use `{"keys": {"RELEASE": {"type": "semver"}}}` with `validate_schema`,
@@ -142,3 +133,11 @@ whitespace, empty identifiers and incomplete versions are rejected. Values stay
 strings: this validates syntax, not version precedence or dependency ranges.
 As with other schema types, explicit `allowEmpty: true` permits empty values.
 Validation failures happen before `safe_load` writes any target environment keys.
+
+## Examples
+
+See `examples/basic_load.py`, `examples/audit_and_redact.py`, and `examples/schema_and_diff.py`.
+
+## License
+
+MIT
