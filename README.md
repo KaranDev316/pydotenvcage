@@ -73,7 +73,7 @@ Compares two dotenv sources, parse results, or values mappings. Values are redac
 
 ### `validate_schema(values, schema)`
 
-Strict typed validation for required and optional keys. Supported types are `string`, `integer`, `number`, `boolean`, `enum`, `url`, `json`, and `secret`. Unknown keys are rejected unless `allowUnknown` is true.
+Strict typed validation for required and optional keys. Supported types are `string`, `integer`, `number`, `boolean`, `enum`, `url`, `json`, `semver`, and `secret`. Unknown keys are rejected unless `allowUnknown` is true.
 
 ## Security behavior
 
@@ -118,6 +118,21 @@ python3 -m pydotenvcage --version
 ```
 
 `parse` and `diff` redact values unless `--show-values` is explicitly passed. Audit exits 1 when errors are present. Usage errors exit 2.
+
+### Bounded semantic-version schema values
+
+Use `{"keys": {"RELEASE": {"type": "semver"}}}` with `validate_schema`,
+`safe_load(..., schema=...)`, or a JSON schema file passed to
+`pydotenvcage validate config.env --schema schema.json`.
+
+The validator accepts `major.minor.patch`, optional `-prerelease` and optional
+`+build.metadata`, with a maximum of 256 ASCII characters checked before the
+regular expression. Core numbers and numeric prerelease identifiers cannot have
+leading zeros; build identifiers may (for example `1.2.3+001`). Prefix `v`,
+whitespace, empty identifiers and incomplete versions are rejected. Values stay
+strings: this validates syntax, not version precedence or dependency ranges.
+As with other schema types, explicit `allowEmpty: true` permits empty values.
+Validation failures happen before `safe_load` writes any target environment keys.
 
 ## Examples
 
