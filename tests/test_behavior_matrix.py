@@ -105,7 +105,7 @@ for index, value in enumerate(["{}", "[]", "null", "true", "1", '"x"', '{"a":1}'
     add_generated_test(TestBehaviorMatrix, "test_json_valid_%02d" % index, _make_valid_value(value, "json"))
 for index, value in enumerate(["", "{", "[1,]", "undefined", "{'a':1}"]):
     add_generated_test(TestBehaviorMatrix, "test_json_invalid_%02d" % index, _make_invalid_value(value, "json"))
-for index, value in enumerate(["a" * 12, "x" * 32, "token-with-hyphens"]):
+for index, value in enumerate(["ab" * 12, "x7" * 16, "token-with-hyphens"]):
     add_generated_test(TestBehaviorMatrix, "test_secret_valid_%02d" % index, _make_valid_value(value, "secret"))
 for index, value in enumerate(["short", "has space", "<placeholder>", "paste-token-here", "replace-me"]):
     add_generated_test(TestBehaviorMatrix, "test_secret_invalid_%02d" % index, _make_invalid_value(value, "secret"))

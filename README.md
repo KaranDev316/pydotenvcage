@@ -73,7 +73,7 @@ Compares two dotenv sources, parse results, or values mappings. Values are redac
 
 ### `validate_schema(values, schema)`
 
-Strict typed validation for required and optional keys. Supported types are `string`, `integer`, `number`, `boolean`, `enum`, `url`, `json`, `semver`, and `secret`. Unknown keys are rejected unless `allowUnknown` is true.
+Strict typed validation for required and optional keys. Supported types are `string`, `integer`, `number`, `boolean`, `enum`, `url`, `json`, `semver`, and `secret`. The `secret` type refuses well-known placeholders and a value that repeats one character. Unknown keys are rejected unless `allowUnknown` is true.
 
 ## Security behavior
 
