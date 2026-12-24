@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The strict secret schema validator now rejects obvious placeholders after compatibility normalization (`your-api-key-here`, `YourSecretHere`, `p-a-s-s-w-o-r-d` and similar forms), matching the `envcage` placeholder list, and refuses repeated single-character secrets.
+
 ## 1.1.1 - 2026-12-24
 
 - Corrected the README installation instructions for the published package.

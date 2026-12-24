@@ -12,6 +12,13 @@ from .errors import ERROR_CODES, DotenvCageError, Finding, make_finding
 KEY_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\Z")
 INTEGER_PATTERN = re.compile(r"^-?(?:0|[1-9][0-9]*)\Z")
 NUMBER_PATTERN = re.compile(r"^-?(?:(?:0|[1-9][0-9]*)(?:\.[0-9]+)?)(?:[eE][+-]?[0-9]+)?\Z")
+SECRET_PLACEHOLDERS = frozenset((
+    "changeme", "changeit", "secret", "password", "todo", "example", "sample",
+    "yourkeyhere", "yourapikeyhere", "yourtokenhere", "yoursecret", "yoursecrethere",
+    "yoursecretkeyhere", "replace", "replaceme", "placeholder", "redacted",
+    "[redacted]", "none", "null",
+))
+
 TYPES = frozenset(("string", "integer", "number", "boolean", "enum", "url", "json", "secret", "semver"))
 
 SEMVER_PATTERN = re.compile(
@@ -173,6 +180,11 @@ def _check_value(value: str, rule: Mapping[str, object]) -> Optional[str]:
         lowered = value.lower()
         if (value.startswith("<") and value.endswith(">")) or lowered.startswith("paste-") or lowered.startswith("replace-"):
             return "appears to be a placeholder"
+        canonical = re.sub(r"[\s_-]+", "", lowered)
+        if canonical in SECRET_PLACEHOLDERS:
+            return "appears to be a placeholder"
+        if len(set(value)) == 1:
+            return "is a repeated single character"
         return None
     return "has an unknown type"
 
