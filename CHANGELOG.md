@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The strict secret schema validator now rejects obvious placeholders after compatibility normalization (`your-api-key-here`, `YourSecretHere`, `p-a-s-s-w-o-r-d` and similar forms), matching the `envcage` placeholder list, and refuses repeated single-character secrets.
+- `validate_schema` now refuses well-known placeholders for the `secret` type, such as `your-api-key-here`, `YourSecretHere` and `p-a-s-s-w-o-r-d`. Case, spaces, underscores and hyphens make no difference, and the list is the one of `envcage`. It also refuses a value that repeats one character, such as `0000000000000000`.
 
 ## 1.1.1 - 2026-12-24
 
